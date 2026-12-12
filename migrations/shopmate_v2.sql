@@ -13,10 +13,13 @@ begin
    delete from public.shopping_trips where id=p_id and user_id=uid and status='completed';
    return jsonb_build_object('ok',true);
  end if;
- if p_action not in ('save','complete') then raise exception 'Invalid action'; end if;
+if p_action is null or p_action not in ('save','complete') then
+    raise exception 'Invalid action';
+end if;
  if jsonb_typeof(p_items) is distinct from 'array' or jsonb_array_length(p_items)>100 then raise exception 'Invalid items'; end if;
  select id into tid from public.shopping_trips where user_id=uid and status='active';
- if tid is null then
+ if tid
+ is null then
    if jsonb_array_length(p_items)=0 then return jsonb_build_object('ok',true); end if;
    insert into public.shopping_trips(user_id) values(uid) returning id into tid;
  end if;

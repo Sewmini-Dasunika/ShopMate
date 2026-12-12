@@ -7,14 +7,30 @@ venv/
 .env.*
 !.env.example
 
-# Python cache
+# Python cache and compiled files
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
 
 # Local databases
 instance/
+*.sqlite
 *.sqlite3
 *.db
+
+# Flask session files
+flask_session/
+
+# Logs
+*.log
+logs/
 
 # IDE settings
 .vscode/
@@ -26,11 +42,3 @@ printed_shelf_list.txt
 # Operating system files
 .DS_Store
 Thumbs.db
-
-instance/
-flask_session/
-
-.env
-instance/
-venv/
-__pycache__/
